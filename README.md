@@ -113,6 +113,18 @@ Each entry contains `datetime` (an ISO 8601 UTC timestamp), `event` (the mode or
 { "datetime": "2026-10-17T17:38:25.632Z", "event": "Mode Away", "type": "mode" }
 ```
 
+## Frontend
+
+The plugin frontend shows the current security state and lets you switch modes. Open it from the plugin page in Matterbridge.
+
+<p align="center">
+  <img src="./screenshots/main.png" alt="Matterbridge Security frontend main page" width="800">
+</p>
+
+<p align="center">
+  <img src="./screenshots/modes.png" alt="Matterbridge Security frontend modes page" width="800">
+</p>
+
 ## Development guide
 
 Refer to the Matterbridge [Development guide](https://matterbridge.io/README-DEV.html) for other guidelines.
