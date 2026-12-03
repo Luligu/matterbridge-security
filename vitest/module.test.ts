@@ -46,7 +46,7 @@ import initializePlugin, {
 } from '../src/module.js';
 
 // Setup the test environment
-await setupTest(NAME, false);
+await setupTest(NAME);
 
 describe('TestPlatform', () => {
   let matterbridge: PlatformMatterbridge;

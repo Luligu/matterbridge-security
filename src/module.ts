@@ -79,12 +79,17 @@ export type Triggers = typeof TRIGGER_AWAY | typeof TRIGGER_HOME | typeof TRIGGE
 
 export type Alerts = typeof ALERT_AWAY | typeof ALERT_HOME | typeof ALERT_NIGHT | typeof ALERT_24H | typeof ALERT_MASTER;
 
+/** Configuration for the Matterbridge security platform. */
 export type SecurityPlatformConfig = PlatformConfig & {
+  /** Room name prefix used for all device names and serials (e.g. "Security Mode Away"). Defaults to "Security". */
   securityRoom: string;
+  /** Duration in seconds that an alert stays active before it resets. Set to 0 to disable the automatic reset. Defaults to 60. */
   alertTimeout: number;
   /** Maximum retained security events: an integer from 100 to 1000, defaulting to 200. */
   eventsNumber: number;
+  /** Whether to create the five setter devices (Home, Away, Night, Vacation, Off). Defaults to true. */
   useSetters: boolean;
+  /** Whether triggers and setters use an on/off light switch device type instead of an on/off plug-in unit or mounted on/off control. Defaults to false. */
   useSwitch: boolean;
 };
 
@@ -102,8 +107,11 @@ export default function initializePlugin(matterbridge: PlatformMatterbridge, log
 }
 
 export class Platform extends MatterbridgeDynamicPlatform {
+  /** Delay in milliseconds before reverting momentary device states. */
   shortTimeout = 500;
+  /** The currently active security mode. */
   currentMode: Modes = MODE_OFF;
+  /** The retained security event history. */
   private readonly history: SecurityHistory;
 
   /**
@@ -178,7 +186,12 @@ export class Platform extends MatterbridgeDynamicPlatform {
             },
             this.log,
           );
-          await this.syncronizeModes(mode);
+          setTimeout(() => {
+            void (async (): Promise<void> => {
+              this.log.debug(`Synchronizing modes after lock command for mode: ${mode}`);
+              await this.syncronizeModes(mode);
+            })();
+          }, this.shortTimeout).unref();
         })
         .addCommandHandler('DoorLock.unlockDoor', async ({ context }) => {
           this.log.info(`Received unlockDoor command for mode: ${mode}`);
