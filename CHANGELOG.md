@@ -32,6 +32,15 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.3.3] - Dev branch
 
+### Changed
+
+- [package]: Bump `oxfmt` to v.0.81.0.
+- [package]: Bump `oxlint` to v.1.96.0.
+- [agents]: Update `AGENTS.md` to v.1.0.13.
+- [scripts]: Update `scripts/downloads.mjs` to v.2.3.0.
+- [workflows]: Add `.github/workflows/badges.yml`.
+- [scripts]: Add `scripts/badges.mjs` v.1.0.1.
+
 ### Fixed
 
 - [module]: Defer mode synchronization after the lock command so the door lock state is written after the invoke commits.
