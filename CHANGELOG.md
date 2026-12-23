@@ -1,7 +1,7 @@
 # <img src="https://matterbridge.io/assets/matterbridge.svg" alt="Matterbridge Logo" width="64px" height="64px">&nbsp;&nbsp;&nbsp;Matterbridge security plugin changelog
 
 [![npm version](https://img.shields.io/npm/v/matterbridge-security.svg)](https://www.npmjs.com/package/matterbridge-security)
-[![npm downloads](https://img.shields.io/npm/dt/matterbridge-security.svg)](https://www.npmjs.com/package/matterbridge-security)
+[![npm downloads](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Luligu/b21088ab9c9f2b119b42c33f0fef218d/raw/npm-matterbridge-security.json)](https://www.npmjs.com/package/matterbridge-security)
 [![Docker Version](https://img.shields.io/docker/v/luligu/matterbridge/latest?label=docker%20version)](https://hub.docker.com/r/luligu/matterbridge)
 [![Docker Pulls](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/Luligu/b21088ab9c9f2b119b42c33f0fef218d/raw/docker.json)](https://hub.docker.com/r/luligu/matterbridge)
 ![Node.js CI](https://github.com/Luligu/matterbridge-security/actions/workflows/build.yml/badge.svg)
@@ -29,6 +29,37 @@ If you like this project and find it useful, please consider giving it a star on
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="120"></a>
 
 ---
+
+## [1.3.3] - 2026-12-24
+
+### Changed
+
+- [package]: Bump `oxfmt` to v.0.84.0.
+- [package]: Bump `oxlint` to v.1.99.0.
+- [agents]: Update `AGENTS.md` to v.1.0.16.
+- [scripts]: Update `scripts/downloads.mjs` to v.2.3.0.
+- [workflows]: Add `.github/workflows/badges.yml`.
+- [scripts]: Update `scripts/badges.mjs` to v.1.0.2.
+- [package]: Bump `@types/node` to v.26.6.12.
+- [package]: Bump `jsdom` to v.31.3.0.
+- [package]: Bump `oxlint-tsgolint` to v.7.1.2000.
+- [package]: Bump `typescript` to v.7.1.2.
+- [agents]: Update `.agents/README.md` to v.1.0.8.
+- [agents]: Update `.agents/rules/chip-tests.instructions.md`, `.claude/rules/chip-tests/chip-tests.instructions.md` and `.github/instructions/chip-tests/chip-tests.instructions.md` to v.1.0.2.
+- [agents]: Update `.agents/rules/testing.instructions.md`, `.claude/rules/testing/testing.instructions.md` and `.github/instructions/testing/testing.instructions.md` to v.1.0.9.
+- [agents]: Update `.claude/settings.json` to v.1.0.13.
+- [codex]: Update `.codex/config.toml` to v.1.0.10.
+- [vscode]: Update `.vscode/settings.json` to v.1.0.23.
+- [config]: Update `SHARED-AGENTS.md` to v.1.0.2.
+- [styleguide]: Update `STYLEGUIDE.md` to v.1.2.0.
+- [agents]: Add `.agents/skills/chip-tool/SKILL.md`, `.claude/skills/chip-tool/SKILL.md` and `.github/skills/chip-tool/SKILL.md` v.1.0.0.
+- [agents]: Add `.agents/skills/chip-tool/scripts/preflight.mjs`.
+
+### Fixed
+
+- [module]: Defer mode synchronization after the lock command so the door lock state is written after the invoke commits.
+
+<a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.3.2] - 2026-11-28
 
