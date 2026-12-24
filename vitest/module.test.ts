@@ -255,6 +255,16 @@ describe('TestPlatform', () => {
       }
     });
 
+    it('should end in the last requested mode when mode changes overlap', async () => {
+      await historyPlatform.onStart();
+      await Promise.all([historyPlatform.syncronizeModes(MODE_AWAY), historyPlatform.setModeOff()]);
+      expect(await historyPlatform.context?.get('LastSecurityMode')).toBe(MODE_OFF);
+      for (const mode of modes) {
+        const locked = historyPlatform.getDeviceById(historyPlatform.getId(mode))?.getAttribute(DoorLock, 'lockState') === DoorLock.LockState.Locked;
+        expect(locked).toBe(mode === MODE_OFF);
+      }
+    });
+
     it('should restore history and mode and append a startup event without a duplicate mode event', async () => {
       const events: SecurityEvent[] = [{ datetime: '2026-10-17T17:38:25.632Z', event: MODE_AWAY, type: 'mode' }];
       await historyPlatform.context?.set('SecurityEvents', events);

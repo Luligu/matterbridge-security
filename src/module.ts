@@ -394,7 +394,7 @@ export class Platform extends MatterbridgeDynamicPlatform {
   }
 
   /**
-   * Syncronize the modes unlocking all other modes.
+   * Syncronize the modes locking the current mode and unlocking all other modes.
    * It also updates the current mode and the last security mode so it can be restored on restart.
    *
    * @param {Modes} mode - The current mode, all other modes will be unlocked.
@@ -404,14 +404,11 @@ export class Platform extends MatterbridgeDynamicPlatform {
     const modeChanged = this.currentMode !== mode;
     this.currentMode = mode;
     if (modeChanged) await this.history.add(this.context, { event: mode, type: 'mode' });
-    await this.context?.set('LastSecurityMode', mode);
+    // Use this.currentMode from here on: a newer mode change may have started in the meantime
+    await this.context?.set('LastSecurityMode', this.currentMode);
     if (mode === MODE_OFF) await this.resetAlerts();
     for (const m of modes) {
-      const device = this.getDeviceById(this.getId(m));
-      // v8 ignore next -- device-not-found guard, never hit in tests
-      if (!device) continue;
-      if (device.id === this.getId(mode)) continue;
-      await device.setAttribute(DoorLock, 'lockState', DoorLock.LockState.Unlocked, this.log);
+      await this.getDeviceById(this.getId(m))?.setAttribute(DoorLock, 'lockState', m === this.currentMode ? DoorLock.LockState.Locked : DoorLock.LockState.Unlocked, this.log);
     }
   }
 

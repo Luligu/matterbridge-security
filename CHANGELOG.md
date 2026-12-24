@@ -32,6 +32,10 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.3.4] - Dev branch
 
+### Fixed
+
+- [module]: Keep the last requested mode locked when mode changes overlap.
+
 <a href="https://www.buymeacoffee.com/luligugithub"><img src="https://matterbridge.io/assets/bmc-button.svg" alt="Buy me a coffee" width="80"></a>
 
 ## [1.3.3] - 2026-12-24
