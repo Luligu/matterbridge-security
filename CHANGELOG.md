@@ -32,6 +32,17 @@ If you like this project and find it useful, please consider giving it a star on
 
 ## [1.3.4] - Dev branch
 
+### Changed
+
+- [agents]: Update `.agents/README.md` to v.1.0.9.
+- [config]: Update `.github/agents/matterbridge-no-delegate.agent.md` to v.1.0.1.
+- [config]: Update `.github/agents/matterbridge-orchestrator.agent.md` to v.1.0.2.
+- [agents]: Remove `.github/copilot-instructions.md`.
+- [vscode]: Update `.vscode/extensions.json` to v.1.0.6.
+- [agents]: Remove `CLAUDE.md`.
+- [agents]: Remove `GEMINI.md`.
+- [config]: Update `SHARED-AGENTS.md` to v.1.0.3.
+
 ### Fixed
 
 - [module]: Keep the last requested mode locked when mode changes overlap.
